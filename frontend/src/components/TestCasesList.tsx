@@ -13,12 +13,14 @@ interface TestCasesListProps {
   testCases: TestCase[];
   onRunTests: () => void;
   runningTests: boolean;
+  onDownloadTestCases: () => void;
 }
 
 const TestCasesList: React.FC<TestCasesListProps> = ({
   testCases,
   onRunTests,
   runningTests,
+  onDownloadTestCases,
 }) => {
   return (
     <div className="card">
@@ -26,6 +28,9 @@ const TestCasesList: React.FC<TestCasesListProps> = ({
       <div className="button-group">
         <button onClick={onRunTests} disabled={runningTests || testCases.length === 0}>
           {runningTests ? <div className="loader" /> : 'Run All Tests'}
+        </button>
+        <button onClick={onDownloadTestCases} disabled={testCases.length === 0}>
+          Download Testcases
         </button>
       </div>
       <table>

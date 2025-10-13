@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { unparse } from 'papaparse';
 import ApiForm from './ApiForm';
 import TestCasesList from './TestCasesList';
 import ResultsDisplay from './ResultsDisplay';
@@ -181,6 +182,32 @@ const ApiTester: React.FC = () => {
     }
   };
 
+  const handleDownloadTestCases = () => {
+    const csvData = testCases.map(tc => ({
+      Description: tc.description,
+      Method: tc.method,
+      URL: tc.url,
+      Body: typeof tc.body === 'string' ? tc.body : JSON.stringify(tc.body),
+      'Expected Status': tc.expectedStatus,
+      Instruction: tc.instruction,
+      Headers: typeof tc.headers === 'string' ? tc.headers : JSON.stringify(tc.headers),
+    }));
+
+    const csv = unparse(csvData, {
+      header: true,
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', 'test-cases.csv');
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="App">
       <header>
@@ -210,6 +237,7 @@ const ApiTester: React.FC = () => {
                 testCases={testCases}
                 onRunTests={handleRunTests}
                 runningTests={runningTests}
+                onDownloadTestCases={handleDownloadTestCases}
               />
             )}
           </div>
