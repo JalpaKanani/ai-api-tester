@@ -1,17 +1,17 @@
-import React, { createRef, useState } from 'react';
-import ReportCard from './ReportCard';
-import ExecutionLogs from './ExecutionLogs';
-import ResponseAccordion from './ResponseAccordion';
-import PayloadAccordion from './PayloadAccordion';
-import { generateCurl } from '../utils';
+import React, {createRef, useState} from 'react'
+import ReportCard from '../ReportCard'
+import ExecutionLogs from '../ExecutionLogs'
+import ResponseAccordion from '../ResponseAccordion'
+import PayloadAccordion from '../PayloadAccordion'
+import {generateCurl} from '../../utils'
 
 interface ResultsDisplayProps {
-  response: any[] | null;
-  testCases?: any[] | null;
-  report: any | null;
-  logs: any[];
-  handleDownloadReport: () => void;
-  handleDownloadHtmlReport: () => void;
+  response: any[] | null
+  testCases?: any[] | null
+  report: any | null
+  logs: any[]
+  handleDownloadReport: () => void
+  handleDownloadHtmlReport: () => void
 }
 
 const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
@@ -22,47 +22,82 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
   handleDownloadReport,
   handleDownloadHtmlReport,
 }) => {
-  const testResultRefs = React.useRef<React.RefObject<HTMLDivElement>[]>([]);
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const testResultRefs = React.useRef<React.RefObject<HTMLDivElement>[]>([])
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
 
   const handleToggle = (index: number) => {
-    setExpandedIndex(expandedIndex === index ? null : index);
-  };
+    setExpandedIndex(expandedIndex === index ? null : index)
+  }
 
   if (response) {
     testResultRefs.current = response.map(
-      (_, i) => testResultRefs.current[i] ?? createRef()
-    );
+      (_, i) => testResultRefs.current[i] ?? createRef(),
+    )
   }
 
   const scrollToTestResult = (index: number) => {
     testResultRefs.current[index].current?.scrollIntoView({
       behavior: 'smooth',
       block: 'start',
-    });
-  };
+    })
+  }
 
   return (
     <>
       {testCases && testCases.length > 0 && (
         <div className="card">
           <h2>AI-Generated Test Cases</h2>
-          <table className="test-cases-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <table
+            className="test-cases-table"
+            style={{width: '100%', borderCollapse: 'collapse'}}
+          >
             <thead>
               <tr>
-                <th style={{ border: '1px solid #ddd', padding: '8px', textAlign: 'left' }}>Description</th>
-                <th style={{ border: '1px solid #ddd', padding: '8px', textAlign: 'left' }}>Method</th>
-                <th style={{ border: '1px solid #ddd', padding: '8px', textAlign: 'left' }}>URL</th>
-                <th style={{ border: '1px solid #ddd', padding: '8px', textAlign: 'left' }}>Payload</th>
+                <th
+                  style={{
+                    border: '1px solid #ddd',
+                    padding: '8px',
+                    textAlign: 'left',
+                  }}
+                >
+                  Description
+                </th>
+                <th
+                  style={{
+                    border: '1px solid #ddd',
+                    padding: '8px',
+                    textAlign: 'left',
+                  }}
+                >
+                  Method
+                </th>
+                <th
+                  style={{
+                    border: '1px solid #ddd',
+                    padding: '8px',
+                    textAlign: 'left',
+                  }}
+                >
+                  URL
+                </th>
+                <th
+                  style={{
+                    border: '1px solid #ddd',
+                    padding: '8px',
+                    textAlign: 'left',
+                  }}
+                >
+                  Payload
+                </th>
               </tr>
             </thead>
             <tbody>
               {testCases.map((tc: any, index: number) => (
-                <tr key={index} style={{ borderBottom: '1px solid #ddd' }}>
-                  <td style={{ padding: '8px' }}>{tc.description}</td>
-                  <td style={{ padding: '8px' }}>{tc.method}</td>
-                  <td style={{ padding: '8px' }}>{tc.url}</td>
-                  <td style={{ padding: '8px' }}>
+                <tr key={index} style={{borderBottom: '1px solid #ddd'}}>
+                  <td style={{padding: '8px'}}>{tc.description}</td>
+                  <td style={{padding: '8px'}}>{tc.method}</td>
+                  <td style={{padding: '8px'}}>{tc.url}</td>
+                  <td style={{padding: '8px'}}>
                     <pre>{JSON.stringify(tc.payload, null, 2)}</pre>
                   </td>
                 </tr>
@@ -91,15 +126,15 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
               <h4>Failed Tests</h4>
               <ul>
                 {response
-                  .map((result, index) => ({ result, index }))
-                  .filter(({ result }) => !result.passed)
-                  .map(({ result, index }) => (
+                  .map((result, index) => ({result, index}))
+                  .filter(({result}) => !result.passed)
+                  .map(({result, index}) => (
                     <li key={index}>
                       <a
                         href={`#test-result-${index}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          scrollToTestResult(index);
+                        onClick={e => {
+                          e.preventDefault()
+                          scrollToTestResult(index)
                         }}
                       >
                         {result.description}
@@ -119,10 +154,12 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
               <div
                 className="test-result-header"
                 onClick={() => handleToggle(index)}
-                style={{ cursor: 'pointer' }}
+                style={{cursor: 'pointer'}}
               >
                 <h3>
-                  <span className={result.passed ? 'text-success' : 'text-error'}>
+                  <span
+                    className={result.passed ? 'text-success' : 'text-error'}
+                  >
                     {result.passed ? 'PASS' : 'FAIL'}
                   </span>{' '}
                   {result.description}
@@ -133,8 +170,8 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                   <button
                     className="copy-curl-button"
                     onClick={() => {
-                      console.log('Result object for cURL:', result);
-                      navigator.clipboard.writeText(generateCurl(result));
+                      console.log('Result object for cURL:', result)
+                      navigator.clipboard.writeText(generateCurl(result))
                     }}
                   >
                     Copy cURL
@@ -179,7 +216,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
         </div>
       )}
     </>
-  );
-};
+  )
+}
 
-export default ResultsDisplay;
+export default ResultsDisplay

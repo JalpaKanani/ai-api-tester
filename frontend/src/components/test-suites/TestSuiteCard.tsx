@@ -1,5 +1,4 @@
 import React from 'react';
-import './TestSuiteCard.css';
 
 interface TestSuite {
   id: number;
@@ -33,7 +32,7 @@ const TestSuiteCard: React.FC<TestSuiteCardProps> = ({
     <div className="test-suite-card">
       <div className="card-header">
         <div className="suite-info">
-          <h3>{suite.name}</h3>
+          <h1>{suite.name}</h1>
           <span>{suite.testCaseCount} APIs</span>
         </div>
         <div className="suite-actions">

@@ -1,0 +1,217 @@
+.billing-container {
+  border: 1px solid #0000001a;
+  border-radius: 14px;
+  padding: 12px 24px;
+}
+
+.billing-section {
+  margin-bottom: 2rem;
+}
+
+.billing-section:last-child {
+  margin-bottom: 0;
+}
+
+.billing-section h1 {
+  margin-top: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+.plan-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.subscription-plan {
+  border: 1px solid #2ecc714d;
+  border-radius: 8px;
+  padding: 1.5rem;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2ecc710d;
+}
+
+.plan-details h3 {
+  margin: 0;
+  color: #0a0a0a;
+  font-weight: 400;
+  font-size: 16;
+}
+
+.plan-details p {
+  margin: 0.5rem 0 1rem;
+  color: #717182;
+  font-weight: 400;
+  font-size: 14;
+}
+
+.manage-subscription-btn {
+  margin-top: 16px;
+  width: 100%;
+  background-color: #fff;
+  border: 1px solid #0000001a;
+  border-radius: 8px;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0a0a0a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.plan-price {
+  text-align: right;
+}
+
+.price {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  color: #2ecc71;
+  line-height: 1;
+}
+
+.per-month {
+  color: #717182;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.payment-method {
+  border: 1px solid #0000001A;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  box-sizing: border-box;
+}
+.card-details {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.card-brand {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card-number {
+  font-size: 14px;
+  font-weight: 400;
+  color: #0A0A0A;
+  letter-spacing: 1px;
+}
+
+
+.card-expiry {
+  color: #717182;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.update-payment-btn {
+  background-color: #FFFFFF;
+  border: 1px solid #0000001A;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0A0A0A;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.billing-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* .billing-history-item {
+  border: 1px solid #0000001A;
+  border-radius: 10px;
+  padding: 5px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-paid {
+  color: #28a745;
+}
+
+.download-invoice-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+} */
+.billing-history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 850px;
+}
+
+.billing-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #0000001A;
+  border-radius: 10px;
+  padding: 12px 16px;
+  background-color: #fff;
+}
+.billing-left {
+  display: flex;
+  align-items: center;
+  gap: 24px; 
+}
+
+.billing-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.billing-date,
+.billing-amount,
+.billing-status {
+  font-size: 14px;
+  color: #0A0A0A;
+  font-weight: 400;
+}
+
+.billing-status {
+  color: #00A63E; 
+}
+
+.download-invoice-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.download-invoice-btn:hover {
+  background-color: #f3f4f6;
+}
+

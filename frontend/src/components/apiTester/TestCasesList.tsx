@@ -1,19 +1,19 @@
-import React from 'react';
+import React from 'react'
 
 interface TestCase {
-  description: string;
-  method: string;
-  url: string;
-  body: any;
-  expectedStatus: number;
-  instruction?: string;
+  description: string
+  method: string
+  url: string
+  body: any
+  expectedStatus: number
+  instruction?: string
 }
 
 interface TestCasesListProps {
-  testCases: TestCase[];
-  onRunTests: () => void;
-  runningTests: boolean;
-  onDownloadTestCases: () => void;
+  testCases: TestCase[]
+  onRunTests: () => void
+  runningTests: boolean
+  onDownloadTestCases: () => void
 }
 
 const TestCasesList: React.FC<TestCasesListProps> = ({
@@ -23,17 +23,20 @@ const TestCasesList: React.FC<TestCasesListProps> = ({
   onDownloadTestCases,
 }) => {
   return (
-    <div className="card">
+    <div>
       <h2>Generated Test Cases</h2>
       <div className="button-group">
-        <button onClick={onRunTests} disabled={runningTests || testCases.length === 0}>
+        <button
+          onClick={onRunTests}
+          disabled={runningTests || testCases.length === 0}
+        >
           {runningTests ? <div className="loader" /> : 'Run All Tests'}
         </button>
         <button onClick={onDownloadTestCases} disabled={testCases.length === 0}>
           Download Testcases
         </button>
       </div>
-      <table>
+      {/* <table>
         <thead>
           <tr>
             <th>Description</th>
@@ -58,9 +61,9 @@ const TestCasesList: React.FC<TestCasesListProps> = ({
             </tr>
           ))}
         </tbody>
-      </table>
+      </table> */}
     </div>
-  );
-};
+  )
+}
 
-export default TestCasesList;
+export default TestCasesList

@@ -1,0 +1,86 @@
+.api-keys-container {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.api-keys-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.api-keys-header h2 {
+  margin: 0;
+}
+
+.api-keys-header p {
+  margin: 0;
+  color: #6c757d;
+}
+
+.create-key-btn {
+  background-color: #2ecc71;
+  color: white;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.api-keys-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.api-key-item {
+  border: 1px solid #0000001a;
+  border-radius: 10px;
+  padding: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.api-key-details h3 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 16px;
+  color: #0a0a0a;
+}
+
+.key-string {
+  /* font-family: monospace; */
+  color: #717182;
+  margin: 0.5rem 0;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.key-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 14px;
+  color: #717182;
+  font-weight: 400;
+}
+
+.api-key-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.api-key-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  padding-bottom: 45px;
+}

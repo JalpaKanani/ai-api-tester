@@ -1,0 +1,182 @@
+/* ================= Desktop Layout ================= */
+.apiTester {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background-color: #ffffff;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  background-color: #ffffff;
+  border-right: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+  flex-shrink: 0;
+}
+
+.main-content {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+/* Left & Right sections (for API Tester) */
+/* .left-half,
+.right-half {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background-color: #ffffff;
+  overflow-y: auto;
+  width:'50%'
+} */
+
+.left-half,
+.right-half {
+  /* flex: 1;  */
+  flex: 1 1 50%; 
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  overflow-y: auto;
+  box-sizing: border-box; 
+}
+
+
+.right-half {
+  background-color: #ececf04d;
+}
+
+/* Card */
+.card {
+  
+  /* background-color: var(--primary-bg-color, #ffffff); */
+  border-radius: 8px;
+  padding: 24px;
+  /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+  width: 100%;
+  /* max-width: 600px; */
+}
+
+/* Headings */
+.heading {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sub-heading {
+  border-bottom: none;
+  color: #717182;
+  font-size: 16px;
+  font-weight: normal;
+  margin-bottom: 16px;
+  letter-spacing: 0.3px;
+}
+
+/* API Form */
+.api-form {
+  border: 1px solid #0000001a;
+  border-radius: 14px;
+  padding: 24px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: flex;
+  gap: 24px;
+  flex-wrap: nowrap; /* keep cards in one line */
+  overflow-x: auto; /* scroll if needed */
+  padding-bottom: 8px;
+}
+
+/* Scrollbar for overflow (optional) */
+.metrics-grid::-webkit-scrollbar {
+  height: 6px;
+}
+.metrics-grid::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+label {
+  margin: 0;
+  padding: 0;
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: #0a0a0a;
+  line-height: 1;
+}
+
+.custom-select {
+  background-color: #f3f3f5;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  font-size: 16px;
+  color: #0a0a0a;
+  outline: none;
+  margin-top: 0;
+}
+
+@media (max-width: 1024px) {
+  .dashboard,
+  .apiTester {
+    flex-direction: column;
+    height: auto;
+  }
+
+  /* Sidebar becomes top horizontal nav */
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 12px;
+    border-right: none;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .nav-item {
+    white-space: nowrap;
+  }
+
+  .logout-btn {
+    margin-left: auto;
+  }
+
+  /* Main content takes full width */
+  .main-content {
+    padding: 16px;
+  }
+
+  /* API Tester sections stack */
+  /* .left-half,
+  .right-half {
+    width: 100%;
+    height: auto;
+    padding: 16px;
+  } */
+
+  /* Metrics grid stacks */
+  .metrics-grid {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* .card {
+    max-width: 100%;
+  } */
+}

@@ -1,0 +1,363 @@
+/* .settings {
+  display: flex;
+  height: 100vh;
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+}
+.sidebar {
+  width: 280px;
+  background-color: #ffffff;
+  border-right: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+  margin: 0;
+}
+
+.settings-page {
+  display: flex;
+  height: 100vh;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 8px 0;
+}
+
+.subtext {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
+}
+
+.settings-container {
+  flex-grow: 1;
+  padding: 2rem 200px;
+  font-family: sans-serif;
+  background-color: #ffffff;
+}
+
+.settings-nav {
+  display: inline-flex;
+  background-color: #f1f5f9;
+  border-radius: 14px;
+  padding: 0.25rem;
+  margin-top: 10px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.settings-nav button {
+  background-color: transparent;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: #0a0a0a;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 25%;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.settings-nav button.active {
+  background-color: #ffffff;
+  color: #0a0a0a;
+  width: 25%;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.settings-content {
+  padding-top: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 220px;
+  }
+  .settings-container {
+    padding: 2rem 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e9ecef;
+    padding: 16px 0;
+  }
+  .settings-page {
+    flex-direction: column;
+  }
+
+  .settings-container {
+    padding: 2rem;
+  }
+
+  .settings-nav {
+    flex-direction: column;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-container {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .settings-nav button {
+    padding: 0.75rem;
+    font-size: 1rem;
+  }
+}
+
+ */
+
+ /* ============================= */
+/* ⚙️ SETTINGS PAGE BASE STYLES */
+/* ============================= */
+
+.settings {
+  display: flex;
+  height: 100vh;
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 280px;
+  background-color: #ffffff;
+  border-right: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+  margin: 0;
+  transition: all 0.3s ease-in-out;
+}
+
+.settings-page {
+  display: flex;
+  flex: 1;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.settings-container {
+  flex-grow: 1;
+  padding: 2rem 200px;
+  font-family: sans-serif;
+  background-color: #ffffff;
+  overflow-y: auto;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 8px 0;
+}
+
+.subtext {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
+}
+.settings-nav {
+  display: inline-flex;
+  background-color: #f1f5f9;
+  border-radius: 14px;
+  padding: 0.25rem;
+  margin-top: 10px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.settings-nav button {
+  background-color: transparent;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: #0a0a0a;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 25%;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.settings-nav button.active {
+  background-color: #ffffff;
+  color: #0a0a0a;
+  width: 25%;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.settings-content {
+  padding-top: 2rem;
+}
+
+/* .settings-nav {
+  display: flex;
+  background-color: #f1f5f9;
+  border-radius: 14px;
+  padding: 0.25rem;
+  margin-top: 10px;
+  width: 100%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-nav button {
+  background-color: transparent;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: #0a0a0a;
+  border-radius: 14px;
+  flex: 1;
+  text-align: center;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+  font-weight: 500;
+  font-size: 14px;
+  min-width: 120px;
+}
+
+.settings-nav button.active {
+  background-color: #ffffff;
+  color: #0a0a0a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.settings-content {
+  padding-top: 2rem;
+} */
+
+/* ============================= */
+/* 💻 LARGE SCREENS (DESKTOP) */
+/* ============================= */
+@media (min-width: 1201px) {
+  .settings-container {
+    padding: 2rem 200px;
+  }
+}
+
+/* ============================= */
+/* 💻 TABLET LANDSCAPE (≤ 1200px) */
+/* ============================= */
+@media (max-width: 1200px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .settings-container {
+    padding: 2rem 4rem;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}
+
+/* ============================= */
+/* 📱 TABLET PORTRAIT (≤ 768px) */
+/* ============================= */
+@media (max-width: 768px) {
+  .settings {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e9ecef;
+    padding: 16px 0;
+    align-items: center;
+  }
+
+  .settings-page {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .settings-container {
+    padding: 1.5rem;
+  }
+
+  .settings-nav {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .settings-nav button {
+    width: 100%;
+  }
+
+  .title {
+    font-size: 24px;
+    text-align: center;
+  }
+
+  .subtext {
+    text-align: center;
+  }
+}
+
+/* ============================= */
+/* 📲 MOBILE (≤ 480px) */
+/* ============================= */
+@media (max-width: 480px) {
+  .settings-container {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .subtext {
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .settings-nav {
+    flex-direction: column;
+    gap: 6px;
+    border-radius: 10px;
+  }
+
+  .settings-nav button {
+    padding: 0.75rem;
+    font-size: 13px;
+  }
+
+  .settings-content {
+    padding-top: 1rem;
+  }
+}

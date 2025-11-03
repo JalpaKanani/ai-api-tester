@@ -1,0 +1,123 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  width: 600px;
+  max-width: 90%;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  position: relative;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #666;
+}
+
+.modal-header {
+  margin-bottom: 28px;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-bottom: none;
+  box-shadow: none;
+  margin: 0;
+  padding-bottom: 12;
+  text-decoration: none;
+}
+.modal-title span {
+  color: #000000;
+  font-weight: 700;
+  border-bottom: none;
+  text-decoration: none;
+}
+.modal-subtitle {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 2px 0;
+}
+
+.modal-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.option-card {
+  flex: 1;
+  min-width: 0;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.option-card:hover {
+  background-color: #eef6ff;
+  border-color: #3b82f6;
+  transform: translateY(-4px);
+}
+
+.option-icon {
+  background-color: #2ecc711a;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  padding: 10px;
+  width: 120px;
+  height: 80px;
+}
+
+.option-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.option-description {
+  font-size: 11px;
+  color: #6b7280;
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
