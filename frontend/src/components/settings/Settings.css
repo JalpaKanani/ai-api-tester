@@ -127,7 +127,7 @@
 
  */
 
- /* ============================= */
+/* ============================= */
 /* ⚙️ SETTINGS PAGE BASE STYLES */
 /* ============================= */
 
@@ -138,17 +138,7 @@
   margin: 0;
   padding: 0;
   overflow: hidden;
-}
-
-.sidebar {
-  width: 280px;
-  background-color: #ffffff;
-  border-right: 1px solid #e9ecef;
-  display: flex;
-  flex-direction: column;
-  padding: 24px 0;
-  margin: 0;
-  transition: all 0.3s ease-in-out;
+  position: relative;
 }
 
 .settings-page {
@@ -165,6 +155,7 @@
   font-family: sans-serif;
   background-color: #ffffff;
   overflow-y: auto;
+  box-sizing: border-box;
 }
 
 .title {
@@ -289,42 +280,40 @@
   .settings {
     flex-direction: column;
     height: auto;
-  }
-
-  .sidebar {
-    width: 100%;
-    border-right: none;
-    border-bottom: 1px solid #e9ecef;
-    padding: 16px 0;
-    align-items: center;
-  }
-
-  .settings-page {
-    flex-direction: column;
-    height: auto;
+    position: relative;
+    overflow-x: hidden;
   }
 
   .settings-container {
     padding: 1.5rem;
+    padding-top: 70px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
   }
 
   .settings-nav {
-    flex-direction: column;
-    width: 100%;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
   .settings-nav button {
-    width: 100%;
+    flex: 1 1 calc(50% - 4px);
+    min-width: 120px;
+    font-size: 13px;
+    padding: 0.5rem 0.75rem;
   }
 
   .title {
     font-size: 24px;
-    text-align: center;
   }
 
   .subtext {
-    text-align: center;
+    font-size: 13px;
+  }
+
+  .settings-content {
+    padding-top: 1.5rem;
   }
 }
 
@@ -332,18 +321,22 @@
 /* 📲 MOBILE (≤ 480px) */
 /* ============================= */
 @media (max-width: 480px) {
+  .settings {
+    flex-direction: column;
+  }
+
   .settings-container {
     padding: 1rem;
+    padding-top: 65px;
+    margin-top: 0;
   }
 
   .title {
     font-size: 20px;
-    text-align: center;
   }
 
   .subtext {
-    font-size: 13px;
-    text-align: center;
+    font-size: 12px;
   }
 
   .settings-nav {
@@ -355,6 +348,7 @@
   .settings-nav button {
     padding: 0.75rem;
     font-size: 13px;
+    width: 100%;
   }
 
   .settings-content {

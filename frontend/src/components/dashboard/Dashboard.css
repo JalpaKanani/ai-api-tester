@@ -4,6 +4,11 @@
   background-color: #ffffff;
   margin: 0;
   padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+  box-sizing: border-box;
 }
 
 /* Sidebar */
@@ -121,6 +126,10 @@
   padding: 32px;
   margin: 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 .dashboard-header {
@@ -174,21 +183,25 @@
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 24px;
   margin-bottom: 40px;
-  /* display: flex;
-  gap: 24px;
-  flex-wrap: nowrap;
-  overflow-x: auto;   */
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .metric-card {
   background-color: #ffffff;
   border-radius: 12px;
-  padding: 16px 25px 25px 25px;
+  padding: 24px 20px 28px 20px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 40px;
-  /* width: 220px; */
+  gap: 32px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: visible;
+  position: relative;
+  min-height: 140px;
 }
 
 .metric-header {
@@ -196,11 +209,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
 }
 
 .metric-icon {
   width: 32px;
   height: 32px;
+  min-width: 32px;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -239,6 +256,10 @@
   color: #6b7280;
   margin: 0;
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .metric-value {
@@ -246,7 +267,11 @@
   font-weight: normal;
   color: #111827;
   margin: 0;
-  line-height: 1;
+  line-height: 1.2;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  overflow: visible;
 }
 
 .recent-suites {
@@ -254,6 +279,9 @@
   border-radius: 12px;
   padding: 24px;
   border: 0.5px solid #0000001a;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .recent-suites-header {
@@ -294,7 +322,10 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px 0;
-  /* border-bottom: 1px solid #f3f4f6; */
+  border-bottom: 1px solid #f3f4f6;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 16px;
 }
 
 .test-suite-item:last-child {
@@ -303,6 +334,8 @@
 
 .suite-info {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .suite-name {
@@ -310,6 +343,8 @@
   font-weight: normal;
   color: #0a0a0a;
   margin: 0 0 4px 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .suite-details {
@@ -323,6 +358,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  flex-shrink: 0;
 }
 
 .status-badge {
@@ -365,7 +401,9 @@
 .pass-rate-container {
   display: flex;
   flex-direction: column;
-  align-items: center; /* center the title and rate */
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
 .pass-rate-title {
@@ -389,48 +427,192 @@
   }
 }
 
+/* Mobile Menu Button - Global for all pages */
+.mobile-menu-button {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1001;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Make sure mobile menu button appears on all pages */
+@media (max-width: 768px) {
+  .mobile-menu-button {
+    display: block !important;
+  }
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 24px;
+  height: 18px;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #374151;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Mobile Menu Overlay - Global for all pages */
+.mobile-menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-overlay {
+    display: block;
+  }
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .dashboard {
     flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
   }
 
+  /* Sidebar mobile styles - apply to all pages */
   .sidebar {
-    width: 100%;
-    height: auto;
-    flex-direction: row;
-    padding: 16px;
-    overflow-x: auto;
+    position: fixed !important;
+    left: -280px;
+    top: 0;
+    height: 100vh;
+    width: 280px;
+    max-width: 85vw;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    flex-direction: column;
+    padding: 24px 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background-color: #ffffff;
+  }
+
+  .sidebar.mobile-open {
+    left: 0 !important;
   }
 
   .sidebar-nav {
-    flex-direction: row;
-    gap: 8px;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 12px;
     flex: 1;
   }
 
   .nav-item {
-    white-space: nowrap;
-    min-width: fit-content;
+    white-space: normal;
   }
 
   .logout-btn {
-    margin: 0;
-    min-width: fit-content;
+    margin: 0 12px;
   }
 
   .main-content {
     padding: 16px;
-  }
-
-  .metrics-grid {
-    grid-template-columns: 1fr;
+    margin-top: 0;
+    padding-top: 70px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
   }
 
   .dashboard-header {
     flex-direction: column;
     gap: 16px;
     align-items: stretch;
+    margin-bottom: 24px;
+  }
+
+  .dashboard-title {
+    font-size: 24px;
+  }
+
+  .dashboard-subtitle {
+    font-size: 14px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .new-test-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .test-suite-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .test-suite-item:last-child {
+    border-bottom: none;
+  }
+
+  .suite-stats {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .suite-info {
+    width: 100%;
+  }
+
+  .recent-suites-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .view-all-btn {
+    align-self: flex-start;
   }
 
   /* .metric-card {
@@ -485,5 +667,113 @@
 
   .loading-skeleton {
     color: #9ca3af;
+  }
+
+  .logo-text {
+    font-size: 18px;
+    color: #000000;
+  }
+}
+
+/* Mobile Portrait (≤ 480px) */
+@media (max-width: 480px) {
+  .mobile-menu-button {
+    top: 12px;
+    left: 12px;
+    padding: 6px 10px;
+  }
+
+  .sidebar {
+    width: 260px;
+    max-width: 90vw;
+  }
+
+  .main-content {
+    padding: 12px;
+    padding-top: 65px;
+    margin-top: 0;
+  }
+
+  .dashboard-title {
+    font-size: 24px;
+  }
+
+  .dashboard-subtitle {
+    font-size: 14px;
+  }
+
+  .metric-card {
+    padding: 18px;
+    gap: 24px;
+    overflow: visible;
+    min-height: 130px;
+  }
+
+  .metric-value {
+    font-size: 28px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .metric-title {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .metric-header {
+    gap: 8px;
+  }
+
+  .metric-icon {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+  }
+
+  .metric-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .recent-suites {
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .recent-suites-title {
+    font-size: 18px;
+  }
+
+  .suite-name {
+    font-size: 14px;
+    word-wrap: break-word;
+  }
+
+  .suite-details {
+    font-size: 12px;
+    word-wrap: break-word;
+  }
+
+  .pass-rate-container {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pass-rate-title {
+    font-size: 12px;
+    margin-bottom: 0;
+  }
+
+  .pass-rate {
+    font-size: 14px;
+  }
+
+  .status-badge {
+    font-size: 11px;
+    padding: 4px 10px;
   }
 }

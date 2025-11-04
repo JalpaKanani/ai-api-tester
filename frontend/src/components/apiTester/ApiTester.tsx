@@ -179,7 +179,7 @@ import TestCasesList from './TestCasesList'
 import ResultsDisplay from './ResultsDisplay'
 import Sidebar from '../dashboard/Sidebar'
 import './ApiTester.css'
-import { Strings } from '../../constants/strings'
+import {Strings} from '../../constants/strings'
 interface ApiTesterScreenProps {
   onNavigate: (
     tab: 'dashboard' | 'tester' | 'suites' | 'reports' | 'settings',
@@ -381,21 +381,8 @@ const ApiTesterScreen: React.FC<ApiTesterScreenProps> = ({
       <Sidebar onNavigate={onNavigate} onLogout={onLogout} activeTab="tester" />
 
       {/* Main Content */}
-      <div
-      // className="main-content"
-      // style={{
-      //   flex: 1,
-      //   padding: '24px',
-      //   display: 'flex',
-      //   flexDirection: 'column',
-      //   gap: '24px',
-      //   overflowY: 'auto',
-      // }}
-      >
-        <div
-          // className="columns"
-          style={{display: 'flex', gap: '24px', flex: 1,background:'white'}}
-        >
+      <div className="api-tester-content">
+        <div className="api-tester-columns">
           {/* Left Column */}
 
           <div className="left-half">
@@ -409,10 +396,7 @@ const ApiTesterScreen: React.FC<ApiTesterScreenProps> = ({
             />
           </div>
 
-          <div
-            className="right-half"
-           
-          >
+          <div className="right-half">
             <TestCasesList
               testCases={testCases}
               onRunTests={handleRunTests}

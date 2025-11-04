@@ -1,17 +1,91 @@
 .chart-card {
   background: #fff;
-  border: 1px solid #0000001A;
+  border: 1px solid #0000001a;
   border-radius: 14px;
   padding: 24px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  max-width: 400px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
 }
 
 .chart-card h3 {
   font-size: 16px;
   font-weight: 500;
-  color: #0A0A0A;
+  color: #0a0a0a;
   margin-bottom: 20px;
+}
+
+/* Large Screens - Donut Chart */
+@media (min-width: 1400px) {
+  .chart-card {
+    padding: 28px;
+  }
+
+  .chart-card h3 {
+    font-size: 18px;
+    margin-bottom: 24px;
+  }
+
+  .donut-chart {
+    gap: 28px;
+  }
+
+  .chart-center {
+    width: 160px;
+    height: 160px;
+  }
+
+  .chart-center::before {
+    width: 80px;
+    height: 80px;
+  }
+
+  .center-text {
+    font-size: 24px;
+  }
+
+  .center-subtext {
+    font-size: 14px;
+  }
+
+  .legend-item {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .chart-card {
+    padding: 32px;
+  }
+
+  .chart-card h3 {
+    font-size: 20px;
+    margin-bottom: 28px;
+  }
+
+  .chart-center {
+    width: 180px;
+    height: 180px;
+  }
+
+  .chart-center::before {
+    width: 90px;
+    height: 90px;
+  }
+
+  .center-text {
+    font-size: 28px;
+  }
+
+  .center-subtext {
+    font-size: 15px;
+  }
+
+  .legend-item {
+    font-size: 16px;
+  }
 }
 
 /* Donut Chart */
@@ -80,4 +154,91 @@
 
 .legend-color.failed {
   background-color: #ef4444;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .chart-card {
+    padding: 16px;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .chart-card h3 {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .donut-chart {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .chart-center {
+    width: 120px;
+    height: 120px;
+  }
+
+  .chart-center::before {
+    width: 60px;
+    height: 60px;
+  }
+
+  .center-text {
+    font-size: 18px;
+  }
+
+  .chart-legend {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .legend-item {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-card {
+    padding: 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .chart-card h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .donut-chart {
+    gap: 12px;
+  }
+
+  .chart-center {
+    width: 100px;
+    height: 100px;
+  }
+
+  .chart-center::before {
+    width: 50px;
+    height: 50px;
+  }
+
+  .center-text {
+    font-size: 16px;
+  }
+
+  .center-subtext {
+    font-size: 11px;
+  }
+
+  .chart-legend {
+    gap: 10px;
+  }
+
+  .legend-item {
+    font-size: 12px;
+  }
 }

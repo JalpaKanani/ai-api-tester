@@ -23,8 +23,14 @@ const TestCasesList: React.FC<TestCasesListProps> = ({
   onDownloadTestCases,
 }) => {
   return (
-    <div>
-      <h2>Generated Test Cases</h2>
+    <div className="test-cases-widget">
+      <div className="test-cases-widget-header">
+        <h2>Generated Test Cases</h2>
+        {testCases.length > 0 && (
+          <span className="test-cases-count">{testCases.length} cases</span>
+        )}
+      </div>
+
       <div className="button-group">
         <button
           onClick={onRunTests}
@@ -36,32 +42,37 @@ const TestCasesList: React.FC<TestCasesListProps> = ({
           Download Testcases
         </button>
       </div>
-      {/* <table>
-        <thead>
-          <tr>
-            <th>Description</th>
-            <th>Method</th>
-            <th>URL</th>
-            <th>Body</th>
-            <th>Expected Status</th>
-            <th>Instruction</th>
-          </tr>
-        </thead>
-        <tbody>
+
+      {testCases.length > 0 && (
+        <div className="test-cases-list">
           {testCases.map((testCase, index) => (
-            <tr key={index}>
-              <td>{testCase.description}</td>
-              <td>{testCase.method}</td>
-              <td>{testCase.url}</td>
-              <td>
-                <pre>{JSON.stringify(testCase.body, null, 2)}</pre>
-              </td>
-              <td>{testCase.expectedStatus}</td>
-              <td>{testCase.instruction}</td>
-            </tr>
+            <div key={index} className="test-case-item-card">
+              <div className="test-case-item-header">
+                <span className="test-case-method">{testCase.method}</span>
+                <span className="test-case-index">#{index + 1}</span>
+              </div>
+              <div className="test-case-description">
+                {testCase.description}
+              </div>
+              <div className="test-case-url">{testCase.url}</div>
+              {testCase.expectedStatus && (
+                <div className="test-case-status">
+                  Expected: {testCase.expectedStatus}
+                </div>
+              )}
+            </div>
           ))}
-        </tbody>
-      </table> */}
+        </div>
+      )}
+
+      {testCases.length === 0 && (
+        <div className="test-cases-empty">
+          <p>
+            No test cases generated yet. Fill in the form and click "Generate
+            Test Cases" to get started.
+          </p>
+        </div>
+      )}
     </div>
   )
 }

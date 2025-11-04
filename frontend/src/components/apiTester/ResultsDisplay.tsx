@@ -47,63 +47,30 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
       {testCases && testCases.length > 0 && (
         <div className="card">
           <h2>AI-Generated Test Cases</h2>
-          <table
-            className="test-cases-table"
-            style={{width: '100%', borderCollapse: 'collapse'}}
-          >
-            <thead>
-              <tr>
-                <th
-                  style={{
-                    border: '1px solid #ddd',
-                    padding: '8px',
-                    textAlign: 'left',
-                  }}
-                >
-                  Description
-                </th>
-                <th
-                  style={{
-                    border: '1px solid #ddd',
-                    padding: '8px',
-                    textAlign: 'left',
-                  }}
-                >
-                  Method
-                </th>
-                <th
-                  style={{
-                    border: '1px solid #ddd',
-                    padding: '8px',
-                    textAlign: 'left',
-                  }}
-                >
-                  URL
-                </th>
-                <th
-                  style={{
-                    border: '1px solid #ddd',
-                    padding: '8px',
-                    textAlign: 'left',
-                  }}
-                >
-                  Payload
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {testCases.map((tc: any, index: number) => (
-                <tr key={index} style={{borderBottom: '1px solid #ddd'}}>
-                  <td style={{padding: '8px'}}>{tc.description}</td>
-                  <td style={{padding: '8px'}}>{tc.method}</td>
-                  <td style={{padding: '8px'}}>{tc.url}</td>
-                  <td style={{padding: '8px'}}>
-                    <pre>{JSON.stringify(tc.payload, null, 2)}</pre>
-                  </td>
+          <div className="test-cases-table-responsive">
+            <table className="test-cases-table">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Method</th>
+                  <th>URL</th>
+                  <th>Payload</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {testCases.map((tc: any, index: number) => (
+                  <tr key={index}>
+                    <td data-label="Description">{tc.description}</td>
+                    <td data-label="Method">{tc.method}</td>
+                    <td data-label="URL">{tc.url}</td>
+                    <td data-label="Payload">
+                      <pre>{JSON.stringify(tc.payload, null, 2)}</pre>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
       <div className="card">

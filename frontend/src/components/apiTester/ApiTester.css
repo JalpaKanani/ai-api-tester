@@ -35,17 +35,41 @@
   width:'50%'
 } */
 
+.api-tester-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: white;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.api-tester-columns {
+  display: flex;
+  gap: 24px;
+  flex: 1;
+  background: white;
+  padding: 24px;
+  box-sizing: border-box;
+  min-height: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
 .left-half,
 .right-half {
-  /* flex: 1;  */
-  flex: 1 1 50%; 
+  flex: 1 1 50%;
   display: flex;
   flex-direction: column;
   padding: 24px;
   overflow-y: auto;
-  box-sizing: border-box; 
+  overflow-x: hidden;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
 }
-
 
 .right-half {
   background-color: #ececf04d;
@@ -53,7 +77,6 @@
 
 /* Card */
 .card {
-  
   /* background-color: var(--primary-bg-color, #ffffff); */
   border-radius: 8px;
   padding: 24px;
@@ -86,6 +109,23 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Button Group - Add spacing between buttons */
+.button-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.button-group button {
+  flex: 1;
+  min-width: 150px;
 }
 
 /* Metrics Grid */
@@ -126,57 +166,399 @@ label {
   margin-top: 0;
 }
 
+/* Tablet (≤ 1024px) */
 @media (max-width: 1024px) {
-  .dashboard,
+  .apiTester {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .api-tester-columns {
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .left-half,
+  .right-half {
+    flex: 1 1 50%;
+    padding: 20px;
+  }
+}
+
+/* Mobile Landscape (≤ 768px) */
+@media (max-width: 768px) {
   .apiTester {
     flex-direction: column;
     height: auto;
-  }
-
-  /* Sidebar becomes top horizontal nav */
-  .sidebar {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
     width: 100%;
-    height: auto;
-    flex-direction: row;
-    overflow-x: auto;
-    padding: 12px;
-    border-right: none;
-    border-bottom: 1px solid #e9ecef;
   }
 
-  .sidebar-nav {
-    flex-direction: row;
-    gap: 8px;
-  }
-
-  .nav-item {
-    white-space: nowrap;
-  }
-
-  .logout-btn {
-    margin-left: auto;
-  }
-
-  /* Main content takes full width */
-  .main-content {
-    padding: 16px;
-  }
-
-  /* API Tester sections stack */
-  /* .left-half,
-  .right-half {
+  .api-tester-content {
+    margin-top: 0;
+    padding-top: 70px;
     width: 100%;
-    height: auto;
-    padding: 16px;
-  } */
+    box-sizing: border-box;
+    overflow-x: hidden;
+    flex: 1;
+    min-height: 0;
+  }
 
-  /* Metrics grid stacks */
-  .metrics-grid {
+  .api-tester-columns {
     flex-direction: column;
+    padding: 16px;
     gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 0;
+    overflow: visible;
   }
 
-  /* .card {
-    max-width: 100%;
-  } */
+  .left-half,
+  .right-half {
+    flex: none;
+    width: 100%;
+    padding: 16px;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .right-half {
+    background-color: transparent;
+  }
+
+  .api-form {
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .heading {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .sub-heading {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .button-group {
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .button-group button,
+  .button-group > div {
+    width: 100%;
+    margin: 0;
+  }
+
+  .card {
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 18px;
+    word-wrap: break-word;
+  }
+
+  .test-cases-table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .test-cases-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .test-cases-table thead {
+    display: none;
+  }
+
+  .test-cases-table tbody tr {
+    display: block;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    padding: 12px;
+    background-color: #f9fafb;
+  }
+
+  .test-cases-table tbody td {
+    display: block;
+    padding: 8px 0;
+    text-align: left;
+    border: none;
+  }
+
+  .test-cases-table tbody td::before {
+    content: attr(data-label) ': ';
+    font-weight: 600;
+    display: inline-block;
+    min-width: 80px;
+    color: #6b7280;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-right: 8px;
+  }
+
+  .test-cases-table tbody td pre {
+    margin-top: 4px;
+    font-size: 11px;
+    padding: 8px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    overflow-x: auto;
+  }
+
+  th,
+  td {
+    padding: 8px 6px;
+  }
+
+  pre {
+    font-size: 12px;
+    padding: 12px;
+    overflow-x: auto;
+  }
+}
+
+/* Test Cases Widget */
+.test-cases-widget {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid #e5e7eb;
+}
+
+.test-cases-widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.test-cases-widget .button-group {
+  margin-bottom: 20px;
+  margin-top: 0;
+}
+
+.test-cases-widget-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+.test-cases-count {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.test-cases-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.test-case-item-card {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  transition: all 0.2s ease;
+}
+
+.test-case-item-card:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.test-case-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.test-case-method {
+  background-color: #3b82f6;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.test-case-index {
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.test-case-description {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.test-case-url {
+  font-size: 12px;
+  color: #6b7280;
+  font-family: 'Monaco', 'Menlo', monospace;
+  word-break: break-all;
+  margin-bottom: 6px;
+}
+
+.test-case-status {
+  font-size: 12px;
+  color: #059669;
+  font-weight: 500;
+}
+
+.test-cases-empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* Mobile Portrait (≤ 480px) */
+@media (max-width: 480px) {
+  .api-tester-content {
+    padding-top: 65px;
+  }
+
+  .api-tester-columns {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .left-half,
+  .right-half {
+    padding: 12px;
+  }
+
+  .api-form {
+    padding: 12px;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .heading {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .sub-heading {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  label {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  input,
+  select,
+  textarea,
+  .custom-select {
+    font-size: 14px;
+    padding: 8px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  button {
+    padding: 10px 16px;
+    font-size: 13px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .card {
+    padding: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: 16px;
+    word-wrap: break-word;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-size: 14px;
+  }
+
+  h4 {
+    font-size: 13px;
+  }
+
+  .test-cases-widget {
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .test-cases-widget-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .test-cases-widget .button-group {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .test-case-item-card {
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .test-case-description {
+    font-size: 13px;
+    word-wrap: break-word;
+  }
+
+  .test-case-url {
+    font-size: 11px;
+    word-break: break-all;
+  }
+
+  pre {
+    font-size: 11px;
+    padding: 8px;
+    overflow-x: auto;
+    word-break: break-word;
+    white-space: pre-wrap;
+  }
 }

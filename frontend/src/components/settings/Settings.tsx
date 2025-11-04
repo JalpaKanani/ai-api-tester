@@ -44,16 +44,7 @@ const Settings: React.FC<SettingsScreenProps> = ({onNavigate, onLogout}) => {
         activeTab="settings"
       />
       <div className="settings-container">
-        <h1
-          style={{
-            fontSize: 32,
-            fontWeight: 700,
-            color: '#111827',
-            margin: '0 0 8px 0',
-          }}
-        >
-          {Strings.SETTINGS.Settings}
-        </h1>
+        <h1 className="title">{Strings.SETTINGS.Settings}</h1>
         <p className="subtext">{Strings.SETTINGS.ManageAccount}</p>
         <div className="settings-nav">
           <button

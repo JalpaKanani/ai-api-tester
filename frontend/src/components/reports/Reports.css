@@ -8,22 +8,17 @@
   background-color: #ffffff;
   margin: 0;
   padding: 0;
+  position: relative;
+  overflow-x: hidden;
 }
-.sidebar {
-  width: 280px;
-  background-color: #ffffff;
-  border-right: 1px solid #e9ecef;
-  display: flex;
-  flex-direction: column;
-  padding: 24px 0;
-  margin: 0;
-}
+
 /* Main Content */
 .main-content {
   flex: 1;
   padding: 40px 60px 80px;
   overflow-y: auto;
   height: 100vh;
+  box-sizing: border-box;
 }
 
 /* Header */
@@ -110,30 +105,45 @@
   background: transparent;
   border: 1px solid #0000001A;
   border-radius: 14px;
-  padding: 24px;
+  padding: 24px 20px 28px 20px;
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  height: 120px; 
-  /* box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); */
+  min-height: 140px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+  position: relative;
 }
 
 .metric-card h3 {
   font-size: 14px;
   font-weight: 500;
   color: #6b7280;
-  margin: 0 0 8px 0;
+  margin: 0 0 12px 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .metric-value {
-  font-size: 30;
+  font-size: 30px;
   font-weight: 400;
   color: #111827;
-  margin-bottom: 8px;
+  margin: 0;
+  line-height: 1.2;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .metric-change {
   font-size: 14px;
   font-weight: 400;
-  padding-top: 10px;
+  margin: 0;
+  line-height: 1.4;
 }
 
 .metric-change.positive {
@@ -148,8 +158,10 @@
 .charts-section {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 24px;
   margin-bottom: 32px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .chart-card {
@@ -158,6 +170,11 @@
   border-radius: 14px;
   padding: 24px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .chart-card h3 {
@@ -165,6 +182,39 @@
   font-weight: 400;
   color: #0A0A0A;
   margin: 0 0 20px 0;
+  word-wrap: break-word;
+}
+
+/* Large Screens - Charts Section */
+@media (min-width: 1400px) {
+  .charts-section {
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+
+  .chart-card {
+    padding: 28px;
+  }
+
+  .chart-card h3 {
+    font-size: 18px;
+    margin-bottom: 24px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .charts-section {
+    gap: 40px;
+  }
+
+  .chart-card {
+    padding: 32px;
+  }
+
+  .chart-card h3 {
+    font-size: 20px;
+    margin-bottom: 28px;
+  }
 }
 
 /* Donut Chart */
@@ -239,8 +289,12 @@
 /* Bar Chart */
 .bar-chart {
   display: flex;
-  gap: 16px;
-  height: 200px;
+  gap: 20px;
+  height: 260px;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  align-items: flex-end;
 }
 
 .chart-y-axis {
@@ -249,36 +303,160 @@
   justify-content: space-between;
   font-size: 12px;
   color: #6b7280;
-  padding: 8px 0;
+  padding: 4px 8px 42px 0;
+  flex-shrink: 0;
+  width: 60px;
+  height: 100%;
+  align-items: flex-end;
+  box-sizing: border-box;
+}
+
+.chart-y-axis span {
+  display: flex;
+  white-space: nowrap;
+  line-height: 1.2;
+  padding: 2px 0;
+  min-height: 20px;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .chart-bars {
   display: flex;
-  align-items: end;
+  align-items: flex-end;
+  justify-content: space-between;
   gap: 12px;
   flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-bottom: 42px;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .bar-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  flex: 1;
+  gap: 12px;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  justify-content: flex-end;
+  max-width: none;
+  position: relative;
+  overflow: visible;
 }
 
 .bar {
   width: 100%;
+  min-width: 40px;
   background-color: #22c55e;
   border-radius: 4px 4px 0 0;
   min-height: 4px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.bar:hover {
+  background-color: #16a34a;
+  opacity: 0.9;
+  transform: scaleY(1.02);
+  transform-origin: bottom;
 }
 
 .bar-label {
-  font-size: 12px;
+  font-size: 11px;
   color: #6b7280;
   text-align: center;
-  word-break: break-all;
+  line-height: 1.3;
+  width: 100%;
+  padding: 0 2px;
+  margin-top: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Large Screens (Full Screen) */
+@media (min-width: 1400px) {
+  .bar-chart {
+    height: 280px;
+    gap: 24px;
+  }
+
+  .chart-y-axis {
+    width: 65px;
+    font-size: 13px;
+    padding: 6px 10px 46px 0;
+  }
+
+  .chart-y-axis span {
+    min-height: 22px;
+  }
+
+  .chart-bars {
+    gap: 18px;
+    padding-bottom: 46px;
+  }
+
+  .bar-container {
+    gap: 14px;
+    flex: 1 1 0;
+  }
+
+  .bar {
+    min-width: 50px;
+  }
+
+  .bar-label {
+    font-size: 12px;
+    padding: 0 4px;
+    margin-top: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (min-width: 1920px) {
+  .bar-chart {
+    height: 300px;
+    gap: 28px;
+  }
+
+  .chart-y-axis {
+    width: 75px;
+    font-size: 14px;
+    padding: 8px 12px 50px 0;
+  }
+
+  .chart-y-axis span {
+    min-height: 24px;
+  }
+
+  .chart-bars {
+    gap: 20px;
+    padding-bottom: 50px;
+  }
+
+  .bar-container {
+    gap: 16px;
+  }
+
+  .bar {
+    min-width: 60px;
+  }
+
+  .bar-label {
+    font-size: 13px;
+    padding: 0 6px;
+    margin-top: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 /* Failures Section */
@@ -324,6 +502,111 @@
 
 .table-row:last-child {
   border-bottom: none;
+}
+
+/* Mobile Responsive for Failures Table */
+@media (max-width: 768px) {
+  .failures-section {
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .failures-section h3 {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .failures-table {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .table-header {
+    display: none;
+  }
+
+  .table-row {
+    display: flex !important;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .table-row:last-child {
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 0;
+  }
+
+  .table-row > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .table-row > div::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 11px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .endpoint {
+    font-size: 14px;
+    color: #111827;
+    font-weight: 500;
+    word-break: break-all;
+    font-family: 'Monaco', 'Menlo', monospace;
+    line-height: 1.5;
+  }
+
+  .failures {
+    padding-left: 0;
+    justify-content: flex-start;
+  }
+
+  .failure-badge {
+    display: inline-block;
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .error-type {
+    font-size: 13px;
+    color: #374151;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .actions {
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid #f3f4f6;
+  }
+
+  .view-details-btn {
+    width: 100%;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+  }
 }
 
 .endpoint {
@@ -379,10 +662,66 @@
 
   .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  .metric-card {
+    padding: 22px;
+    min-height: 135px;
+  }
+  
+  .metric-value {
+    font-size: 28px;
   }
 
   .charts-section {
     grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .chart-card {
+    padding: 20px;
+    width: 100%;
+  }
+
+  .chart-card h3 {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .bar-chart {
+    height: 200px;
+    gap: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chart-y-axis {
+    font-size: 11px;
+    width: 40px;
+    padding: 8px 4px 38px 0;
+  }
+
+  .chart-bars {
+    gap: 10px;
+    min-width: fit-content;
+    justify-content: flex-start;
+  }
+
+  .bar-container {
+    min-width: 60px;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+
+  .bar {
+    width: 100%;
+  }
+
+  .bar-label {
+    font-size: 10px;
+    margin-top: 6px;
   }
 
   .title {
@@ -394,15 +733,17 @@
 @media (max-width: 768px) {
   .reports {
     flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
   }
-  .sidebar {
-    width: 100%;
-    border-right: none;
-    border-bottom: 1px solid #e9ecef;
-    padding: 16px 0;
-  }
+
   .main-content {
     padding: 20px;
+    padding-top: 70px;
+    margin-top: 0;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
   }
 
   .header {
@@ -419,12 +760,84 @@
 
   .metrics-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .metric-card {
+    padding: 20px;
+    min-height: 130px;
+    overflow: visible;
+  }
+  
+  .metric-card h3 {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  
+  .metric-value {
+    font-size: 28px;
+    gap: 8px;
+  }
+  
+  .metric-change {
+    font-size: 13px;
   }
 
-  .table-header,
-  .table-row {
+  .charts-section {
     grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .chart-card {
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .chart-card h3 {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .bar-chart {
+    height: 200px;
+    gap: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chart-y-axis {
+    font-size: 11px;
+    width: 40px;
+    padding: 8px 4px 38px 0;
+  }
+
+  .chart-bars {
+    gap: 10px;
+    min-width: fit-content;
+    justify-content: flex-start;
+  }
+
+  .bar-container {
+    min-width: 60px;
     gap: 8px;
+    flex: 0 0 auto;
+  }
+
+  .bar {
+    width: 100%;
+  }
+
+  .bar-label {
+    font-size: 10px;
+    margin-top: 6px;
+  }
+
+  .failures-section {
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .title {
@@ -434,20 +847,146 @@
 
 /* Mobile Portrait (≤ 480px) */
 @media (max-width: 480px) {
+  .reports {
+    flex-direction: column;
+  }
+
+  .main-content {
+    padding: 12px;
+    padding-top: 65px;
+    margin-top: 0;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
   .action-btn {
     padding: 8px 12px;
     font-size: 13px;
+    width: 100%;
+    justify-content: center;
   }
 
   .title {
     font-size: 20px;
   }
 
+  .subtext {
+    font-size: 12px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
   .metric-card {
-    padding: 16px;
+    padding: 18px;
+    min-height: 130px;
+    overflow: visible;
+  }
+  
+  .metric-card h3 {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  
+  .metric-value {
+    font-size: 26px;
+    gap: 6px;
+  }
+  
+  .metric-change {
+    font-size: 12px;
+  }
+
+  .charts-section {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
   }
 
   .chart-card {
     padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .chart-card h3 {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .bar-chart {
+    height: 180px;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .chart-y-axis {
+    font-size: 10px;
+    min-width: 30px;
+    padding: 6px 0;
+  }
+
+  .chart-bars {
+    gap: 8px;
+    min-width: fit-content;
+  }
+
+  .bar-container {
+    min-width: 45px;
+    gap: 6px;
+  }
+
+  .bar-label {
+    font-size: 10px;
+    line-height: 1.2;
+    max-width: 45px;
+  }
+
+  .failures-section {
+    padding: 12px;
+  }
+
+  .failures-section h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .table-row {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .table-row > div::before {
+    font-size: 10px;
+    margin-bottom: 3px;
+  }
+
+  .endpoint {
+    font-size: 13px;
+  }
+
+  .error-type {
+    font-size: 12px;
+  }
+
+  .failure-badge {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .view-details-btn {
+    padding: 8px 12px;
+    font-size: 13px;
   }
 }

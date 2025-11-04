@@ -200,12 +200,12 @@ const ReportsScreen: React.FC<ReportsScreenProps> = ({
             </div>
             {failuresData.map((item, index) => (
               <div key={index} className="table-row">
-                <div className="endpoint">{item.endpoint}</div>
-                <div className="failures">
+                <div className="endpoint" data-label="Endpoint">{item.endpoint}</div>
+                <div className="failures" data-label="Failures">
                   <span className="failure-badge">{item.failures}</span>
                 </div>
-                <div className="error-type">{item.errorType}</div>
-                <div className="actions">
+                <div className="error-type" data-label="Error Type">{item.errorType}</div>
+                <div className="actions" data-label="Actions">
                   <button className="view-details-btn">View Details</button>
                 </div>
               </div>
